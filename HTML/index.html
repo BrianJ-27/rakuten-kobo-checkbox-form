@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>RK Poll Landing Page</title>
+ <link href="https://db.onlinewebfonts.com/c/ffdfee58eaaf4d144d09221c931d9e48?family=Trebuchet+MS+Bold" rel="stylesheet">
+ <style>
+  :root {
+   --color-primary: hsl(334deg, 70%, 34%);
+   --color-dark: hsl(40deg, 7%, 8%);
+   --color-light: hsl(0deg, 0%, 100%);
+   --color-bg-body: hsl(0deg, 0%, 90%);
+   --color-bg-grey: hsl(0deg, 0%, 85%);
+   --color-bg-gradient1: hsl(26deg, 91%, 55%);
+   --color-bg-gradient2: hsl(342deg, 84%, 43%);
+   --color-bg-footer: hsl(0deg, 0%, 35%);
+   --fp-font-primary: 'Trebuchet MS Bold', arial, sans-serif;
+   --fp-font-secondary: georgia, times new roman, sans-serif;
+  }
+
+  /* GLOBAL STYLES */
+  :is(*, *::before, *::after) {
+   box-sizing: border-box;
+   margin: unset;
+   padding: unset;
+   font: inherit;
+  }
+
+  html {
+   -moz-text-size-adjust: none;
+   -webkit-text-size-adjust: none;
+   text-size-adjust: none;
+  }
+
+  body {
+   line-height: 1.4;
+   letter-spacing: .5px;
+   -webkit-font-smoothing: antialiased;
+   min-height: 100svh;
+   font-family: var(--fp-font-primary);
+   scroll-behavior: smooth;
+   background-color: var(--color-bg-body);
+  }
+
+  :is(img, picture, video, canvas, svg) {
+   display: block;
+   max-width: 100%;
+  }
+
+  :is(p, h1, h2) {
+   overflow-wrap: break-word;
+   text-wrap: pretty;
+  }
+
+  /* BASE STYLES */
+  main {
+   background-image: url('images/kobo_background_mobile.jpg');
+   background-size: cover;
+   padding: clamp(1.875rem, 5vw, 3.125rem) clamp(1rem, 5vw, 4.375rem) clamp(1.875rem, 5vw, 3.125rem) clamp(1rem, 5vw, 4.375rem);
+  }
+
+  header {
+   background-color: var(--color-light);
+   text-align: center;
+   width: 100%;
+   padding: 1rem;
+  }
+
+  footer {
+   background-color: var(--color-bg-footer);
+   color: var(--color-light);
+   text-align: center;
+   padding: 1rem;
+  }
+
+  a {
+   color: inherit;
+   text-decoration: none;
+   display: inline-block;
+  }
+
+  /* HEADER | LOGO STYLES */
+  .logo_container {
+   text-align: center;
+  }
+
+  /* BANNER STYLES */
+  .banner {
+   background-color: var(--color-bg-grey);
+   padding: clamp(1.25rem, 5vw, 2.125rem) clamp(1rem, 5vw, 4.375rem) 1rem clamp(1rem, 5vw, 2.5rem);
+   border-top-left-radius: 28px;
+   border-bottom-left-radius: 28px;
+   border-top-right-radius: 28px;
+   border-bottom-right-radius: 28px;
+   margin-bottom: 3.125rem;
+  }
+
+  .red_circle {
+   background-color: var(--color-primary);
+   color: var(--color-light);
+   font-size: 1.33rem;
+   padding: 1rem;
+   border-radius: 50%;
+   width: 204px;
+   height: auto;
+   aspect-ratio: 1/1;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   text-align: center;
+   line-height: 1.3;
+   margin-bottom: 1.5rem;
+  }
+
+  /* lAYOUT STYLES */
+  .grid-container {
+   display: grid;
+   grid-template-columns: 1fr;
+   max-width: 71.25rem;
+   margin: 0 auto;
+  }
+
+  .flex {
+   display: flex;
+   flex-direction: column;
+   justify-content: space-between;
+   align-items: center;
+   max-width: 62.875rem;
+  }
+
+  .column-gap {
+   column-gap: 4.875rem;
+  }
+
+  .flex_between {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   padding: 0 .5rem;
+   margin-bottom: .5rem;
+  }
+
+  .center {
+   text-align: center;
+  }
+
+  /* VOTING POLL METER STYLES */
+  .poll_container {
+   width: 100%;
+   padding: 0 .75rem;
+   padding: 0 clamp(.75rem, 6vw, 4.5rem) 0 clamp(.75rem, 6vw, 4.5rem);
+   column-gap: 4.875rem;
+  }
+
+  .fullwidth100pc {
+   width: 100%;
+  }
+
+  meter {
+   background: var(--color-bg-grey);
+   width: 100%;
+   height: 2.5rem;
+   margin-bottom: 2.25rem;
+   border-radius: 30px;
+   overflow: hidden;
+  }
+
+  /* Firefox Meter Styles only*/
+  meter::-moz-meter-bar {
+   height: 2.5rem;
+   border-radius: 30px;
+   background: var(--color-bg-gradient1);
+   background-image: linear-gradient(to right, var(--color-bg-gradient1), var(--color-bg-gradient2));
+  }
+
+  /* Meter Bar Color for Chrome, Edge, & Safari Meter Styles only*/
+  meter::-webkit-meter-optimum-value {
+   background: var(--color-bg-gradient1);
+   background-image: linear-gradient(to right, var(--color-bg-gradient1), var(--color-bg-gradient2));
+   border-radius: 30px;
+  }
+
+  /* Background of the meter for Chrome, Edge & Safari*/
+  meter::-webkit-meter-bar {
+   background: var(--color-bg-grey);
+   height: 2.5rem;
+  }
+
+  /* TYPOGRAPHY STYLES */
+  .genre-highlight {
+   font-size: clamp(1.25rem, 3.1vw, 2rem);
+   line-height: 1.25;
+   color: var(--color-primary);
+   font-weight: bold;
+  }
+
+  .genre-highlight:last-of-type {
+   margin-bottom: 1rem;
+  }
+
+  .heading_results-summary {
+   font-size: clamp(1rem, 3vw, 1.125rem);
+  }
+
+  .text_genre {
+   color: var(--color-light);
+   font-size: clamp(1rem, 3vw, 1.25rem);
+   font-weight: normal;
+  }
+
+  .bold {
+   font-weight: bold;
+  }
+
+  .georgia_font {
+   font-family: var(--fp-font-secondary);
+  }
+
+  /* BUTTON STYLES */
+  .btn_hero {
+   display: inline-block;
+   background-color: var(--color-primary);
+   padding: .75em 1.5em;
+   color: var(--color-light);
+   margin: 1rem 0;
+   font-size: 1em;
+  }
+
+  /* ACCESSIBLE STYLES */
+  .visually-hidden {
+   position: absolute;
+   width: 1px;
+   height: 1px;
+   padding: 0;
+   margin: -1px;
+   overflow: hidden;
+   clip-path: inset(50%);
+   border: 0;
+  }
+
+  /** MEDIA QUERIES **/
+  @media (min-width: 368px) {
+   .hide {
+    display: none;
+   }
+  }
+
+  @media (min-width: 768px) {
+   main {
+    background-image: url('images/kobo_background_desktop.jpg');
+   }
+
+   section {
+    border-top-left-radius: 136px;
+    border-bottom-left-radius: 136px;
+    border-top-right-radius: 136px;
+    border-bottom-right-radius: 136px;
+    column-gap: clamp(30px, 3vw, 50px);
+   }
+
+   .red_circle {
+    width: 350px;
+   }
+
+   .banner {
+    border-top-left-radius: 288px;
+    border-bottom-left-radius: 288px;
+    border-top-right-radius: 288px;
+    border-bottom-right-radius: 288px;
+   }
+
+   .flex {
+    flex-direction: row;
+   }
+
+   .genre-highlight:last-of-type {
+    margin-bottom: .75rem;
+   }
+
+   .align_left {
+    text-align: left;
+   }
+
+   .logo_container {
+    padding-left: 3.125rem;
+    text-align: left;
+   }
+
+   .text_footer {
+    font-size: .75rem;
+   }
+  }
+
+  @media (min-width: 1000px) {
+   .banner {
+    padding-left: 3rem;
+    padding-right: 5rem;
+   }
+
+   .red_circle {
+    width: 212px;
+   }
+
+   .show {
+    display: block !important;
+   }
+
+   .align_left {
+    position: relative;
+    right: 20px;
+   }
+  }
+ </style>
+</head>
+
+<body>
+ <div class="grid-container">
+  <header>
+   <div class="logo_container">
+    <a href="">
+                        <img src="images/Rakuten_Kobo_Logo-Red.png" width="184" style="width: 184px; max-width: 100%;" alt="Rakuten kobo">
+                    </a>
+   </div>
+  </header>
+  <main>
+   <h1 class="visually-hidden">Rakuten Kobo Voting Results Per Genre</h1>
+   <section class="banner flex">
+    <div class="red_circle">
+     Science Fiction <br aria-hidden="true" /> &amp; Fantasy
+    </div>
+    <div class="center align_left">
+     <p class="genre-highlight">Nice pick!</p>
+     <p class="genre-highlight">That&#39;s one of our favorite genres too.</p>
+     <h2 class="georgia_font heading_results-summary">Check out the voting results from others, and don&#39;t forget to click <br aria-hidden="true" style="display: none;" class="show" />to view our top reads.</h2>
+     <a href="#" class="btn_hero">Explore your pick</a>
+    </div>
+   </section>
+   <div class="poll_container flex column-gap">
+    <div class="fullwidth100pc">
+     <div>
+      <div class="flex_between">
+       <label for="science" class="text_genre georgia_font">Science Fiction &amp; Fantasy
+       </label>
+       <p class="text_genre bold" id="fantasy">25%</p>
+      </div>
+      <meter id="science" value="48" max="100" aria-labelledby="fantasy">25%</meter>
+     </div>
+     <div>
+      <div class="flex_between">
+       <label for="mystery" class="text_genre georgia_font">Mystery &amp; Suspense </label>
+       <p class="text_genre" id="suspense">20%</p>
+      </div>
+      <meter id="mystery" value="38" max="100" aria-labelledby="suspense">20%</meter>
+     </div>
+     <div>
+      <div class="flex_between">
+       <label for="young" class="text_genre georgia_font">Young Adult </label>
+       <p class="text_genre" id="young_adult">10%</p>
+      </div>
+      <meter id="young" value="16" max="100" aria-labelledby="young_adult">10%</meter>
+     </div>
+
+    </div>
+    <div class="fullwidth100pc">
+     <div>
+      <div class="flex_between">
+       <label for="biography" class="text_genre georgia_font">Biography &amp; Memoir </label>
+       <p class="text_genre" id="bio_memoir">15%</p>
+      </div>
+      <meter id="biography" value="23" max="100" aria-labelledby="bio_memoir">15%</meter>
+     </div>
+     <div>
+      <div class="flex_between">
+       <label for="romance" class="text_genre georgia_font">Romance </label>
+       <p class="text_genre" id="romance_value">20%</p>
+      </div>
+      <meter id="romance" value="38" max="100" aria-labelledby="romance_value">20%</meter>
+     </div>
+     <div>
+      <div class="flex_between">
+       <label for="anime" class="text_genre georgia_font">Comics, Graphic Novels,<br aria-hidden="true" class="hide" /> &amp; Manga </label>
+       <p class="text_genre">10%</p>
+      </div>
+      <meter id="anime" value="16" max="100">10%</meter>
+     </div>
+    </div>
+   </div>
+  </main>
+  <footer>
+   <p class="text_footer">&copy; 2024 Rakuten Kobo Inc.</p>
+  </footer>
+ </div>
+</body>
+
+</html>
